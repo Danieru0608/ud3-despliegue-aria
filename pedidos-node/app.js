@@ -4,12 +4,15 @@ const { precios, calcularTotal } = require("./precios");
 const app = express();
 
 app.use(express.json());
+app.get("/salud", (req, res) => {
+  res.json({ entorno: process.env.NODE_ENV });
+});
 
 app.get("/api/productos", (req, res) => {
   res.json(precios);
 });
 
-app.post("/api/pedidos", (req, res) => {
+app.post(["/api/pedidos", "/pedidos"], (req, res) => {
   const { producto, cantidad } = req.body;
 
   try {
