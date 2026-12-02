@@ -1,5 +1,5 @@
 const precios = {
-  cafe: 1.5,
+  cafe: 15,
   tostada: 2.2,
   zumo: 2.5,
 };
