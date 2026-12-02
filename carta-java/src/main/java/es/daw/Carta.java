@@ -9,10 +9,11 @@ public class Carta {
     private final Map<String, Double> productos = new LinkedHashMap<>();
 
     public Carta() {
-        productos.put("Café", 1.50);
-        productos.put("Tostada", 2.20);
-        productos.put("Zumo", 2.50);
-    }
+    productos.put("Café", 1.50);
+    productos.put("Tostada", 2.20);
+    productos.put("Zumo", 2.50);
+    productos.put("Bocadillo", 45.00);
+}
 
     public Map<String, Double> getProductos() {
         return productos;
