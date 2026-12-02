@@ -3,7 +3,6 @@ package es.daw;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-
 import org.junit.jupiter.api.Test;
 
 class CartaTest {
@@ -25,4 +24,11 @@ class CartaTest {
         assertThrows(IllegalArgumentException.class,
                 () -> carta.total("Café", 0));
     }
+    @Test
+void todosLosPreciosSonPositivosYMenoresDeDiezEuros() {
+    for (double precio : carta.getProductos().values()) {
+        assertTrue(precio > 0 && precio < 10,
+            "Precio fuera del rango permitido: " + precio);
+    }
+}
 }
