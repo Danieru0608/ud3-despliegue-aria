@@ -1,0 +1,68 @@
+name: Integración continua UD3
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  java:
+    name: Pruebas Java
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v7
+
+      - name: Configurar Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Probar y construir la aplicación
+        run: mvn -B clean package
+        working-directory: carta-java
+
+      - name: Guardar WAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: carta-war
+          path: carta-java/target/carta.war
+
+  node:
+    name: Pruebas Node
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v7
+
+      - name: Configurar Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: pedidos-node/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+        working-directory: pedidos-node
+
+      - name: Ejecutar pruebas
+        run: npm test
+        working-directory: pedidos-node
+
+  entrega:
+    name: Comprobar entrega
+    runs-on: ubuntu-latest
+    needs: [java, node]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - name: Descargar artefacto WAR
+        uses: actions/download-artifact@v7
+        with:
+          name: carta-war
+          path: entrega
+      - name: Comprobar artefacto
+        run: ls -l entrega/carta.war
